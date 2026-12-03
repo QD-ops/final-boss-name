@@ -12,15 +12,18 @@ import sys
 BOSS_NAME = "Kaelvor Ashenmaw"
 
 
-def write_entry() -> int:
+def write_boss_name_entry() -> int:
+    name = BOSS_NAME.strip()
+    if not name:
+        raise ValueError("boss name must not be empty")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(BOSS_NAME)
-    print(BOSS_NAME)
+        handle.write(name)
+    print(name)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(write_entry())
+    sys.exit(write_boss_name_entry())
